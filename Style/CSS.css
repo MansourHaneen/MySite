@@ -73,17 +73,29 @@ section{
     color: #ffffff;
     font-size: 1.4em;
     font-weight: 500;
+    padding-bottom: 0.33em; /* FIX 1: the space the big dot used to add under the title */
 }
 .main h2 span{
-    display: inline-block;
+    /* FIX 1: was inline-block. When the title wrapped onto two lines, an inline-block
+       takes the full width, so the orange dot was pushed onto a line of its own. */
+    display: inline;
     margin-top: 10px;
     /*color: #4e9eff;*/
 	color: #FEFEFE;
     font-size: 3em;
     font-weight: 600;
 }
+.main h2 span::before{
+    /* FIX 1: the space the big dot used to add above the title, so nothing moves */
+    content: "";
+    display: block;
+    height: calc(10px + 0.365em);
+}
 .main h2 b{
-    display: inline-block;
+    /* FIX 1: was inline-block. The dot now sits at the end of the title's last line
+       without making that line taller than the others. */
+    display: inline;
+    line-height: 0;
     margin-top: 10px;
     /*color: #4e9eff;*/
 	color: #FE8925;
@@ -156,49 +168,10 @@ section{
     width: 50em;
     padding: 25px;
     margin: 15px;
-    
-
-    
-
-.pdfs_div {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    margin-top: 30px;
 }
-
-.card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 200px; /* Adjust width as needed */
-    padding: 20px;
-    margin: 15px;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    text-align: center;
-    transition: transform 0.2s ease-in-out;
-}
-
-.card:hover {
-    transform: scale(1.05);
-}
-
-.icon img {
-    width: 80px;  /* Set proper width for the icon */
-    height: auto;
-    margin-bottom: 10px;
-}
-
-.pdfName h3 {
-    font-size: 16px;
-    color: #333;
-    margin: 0;
-    padding-top: 10px;
-    text-decoration: none;
-}
-
-}
+/* FIX 4: the .Info rule above was missing its closing brace, and five leftover rules
+   (.pdfs_div, a white .card, .card:hover, .icon img, .pdfName h3) were trapped inside it.
+   Browsers ignored them, so they are removed here with no change on screen. */
 .Info h2{
     color: #FE8925;
     font-size: 2em;
@@ -282,6 +255,11 @@ section{
 .icon {
     width: 18em;
     height: 18em;
+    /* FIX 3: on phones this box was 11px wider than the inside of the card,
+       which pushed every badge off-centre. */
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
     
 }
 .icon img{
@@ -289,6 +267,7 @@ section{
     margin-left: auto;
     margin-right: auto;
     width: 17.5em;
+    max-width: 100%; /* FIX 3 */
     
 }
 
@@ -344,6 +323,7 @@ section{
 .paper_div .card .icon img {
     height: 17.5em;
     width: 13.98em;
+    object-fit: contain; /* FIX 2: the images were stretched to fill this box */
 }
 
 .paper_div b {
